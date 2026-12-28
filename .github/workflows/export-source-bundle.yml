@@ -1,0 +1,30 @@
+name: Export portfolio source bundle
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout proposed portfolio changes
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Create source archive
+        run: |
+          zip -qr taushikportfolio-source.zip . \
+            -x ".git/*" "node_modules/*" ".next/*" ".vercel/*"
+
+      - name: Upload complete source and assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: taushikportfolio-source
+          path: taushikportfolio-source.zip
+          retention-days: 7
