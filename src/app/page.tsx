@@ -464,6 +464,9 @@ function ToolsSection() {
           <motion.div {...fadeIn} className="relative">
             <SectionHeading eyebrow="Stack & Workflow" title="Tools I Use" />
             <HandDoodle type="underline" className="max-w-[180px] mt-1" />
+            <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--muted)]">
+              I use these tools to explore ideas, shape product experiences, build design systems, and bring thoughtful interfaces from concept to launch.
+            </p>
             <div className="absolute top-0 right-4 hidden sm:block">
               <StarburstBadge text="RISO STACK" />
             </div>
@@ -879,7 +882,7 @@ function ExperienceSection() {
         </FloatingShape>
         <div className="section-shell relative z-10">
           <motion.div {...fadeIn} className="relative">
-            <SectionHeading eyebrow="Recent roles" title="Experience" />
+            <SectionHeading eyebrow="Recent roles" title="Experience" mobileCompact />
             <HandDoodle type="underline" className="max-w-[160px] mt-1" />
           </motion.div>
           <div className="mt-8 sm:mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
