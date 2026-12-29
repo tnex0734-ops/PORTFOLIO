@@ -16,7 +16,6 @@ import { BrandIcon } from "@/components/BrandIcon";
 import { CustomCursor } from "@/components/CustomCursor";
 import { LazyImage } from "@/components/lazy-image";
 import { SectionHeading } from "@/components/SectionHeading";
-import { Preloader } from "@/components/preloader/Preloader";
 import {
   aiProjects,
   contactLinks,
@@ -37,11 +36,8 @@ const fadeIn = {
 };
 
 export default function Home() {
-  const [heroReady, setHeroReady] = useState(false);
-
   return (
     <>
-      <Preloader onComplete={() => setHeroReady(true)} />
       <CustomCursor />
       <div className="grain" />
 
@@ -85,7 +81,7 @@ export default function Home() {
       </header>
 
       <main className="relative z-10 overflow-x-hidden">
-        <HeroSection heroReady={heroReady} />
+        <HeroSection />
         <AboutSection />
         <ToolsSection />
         <AiProductsSection />
@@ -97,7 +93,7 @@ export default function Home() {
   );
 }
 
-function HeroSection({ heroReady }: { heroReady: boolean }) {
+function HeroSection() {
   return (
     <section
       id="hero"
@@ -129,7 +125,7 @@ function HeroSection({ heroReady }: { heroReady: boolean }) {
           <motion.div
             className="relative w-full max-w-5xl py-2 sm:py-6"
             initial={{ opacity: 0, scale: 0.96 }}
-            animate={heroReady ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, ease: softEase }}
           >
             {/* Top Frame Bar */}
@@ -164,11 +160,7 @@ function HeroSection({ heroReady }: { heroReady: boolean }) {
                 <motion.div
                   className="w-[280px] md:w-[340px] lg:w-[420px] shrink-0 mix-blend-multiply"
                   initial={{ y: 50, opacity: 0, scale: 0.9 }}
-                  animate={
-                    heroReady
-                      ? { y: 0, opacity: 1, scale: 1 }
-                      : { y: 50, opacity: 0, scale: 0.9 }
-                  }
+                  animate={{ y: 0, opacity: 1, scale: 1 }}
                   transition={{ duration: 0.8, delay: 0.25, ease: softEase }}
                   whileHover={{ scale: 1.04 }}
                 >
@@ -183,11 +175,7 @@ function HeroSection({ heroReady }: { heroReady: boolean }) {
                 <motion.div
                   className="relative cursor-pointer mt-3"
                   initial={{ scale: 0, rotate: -20 }}
-                  animate={
-                    heroReady
-                      ? { scale: 1, rotate: -6 }
-                      : { scale: 0, rotate: -20 }
-                  }
+                  animate={{ scale: 1, rotate: -6 }}
                   transition={{ type: "spring", stiffness: 120, delay: 0.6 }}
                   whileHover={{ scale: 1.15, rotate: 0 }}
                 >
@@ -226,7 +214,7 @@ function HeroSection({ heroReady }: { heroReady: boolean }) {
               <motion.div
                 className="relative z-10 w-[240px] xs:w-[270px] sm:w-[320px] max-w-[85%] mt-5 xs:mt-7 mix-blend-multiply"
                 initial={{ y: 20, opacity: 0 }}
-                animate={heroReady ? { y: 0, opacity: 1 } : { y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.6 }}
               >
                 <img
